@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Somewhere to keep things | Gate to Silicon</title>
+<meta name="description" content="A program is a list of numbers, and something has to keep its place.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Somewhere to keep things | Gate to Silicon"><meta property="og:description" content="A program is a list of numbers, and something has to keep its place."><meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../img/ball.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Handjet:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<main class="post"><div class="top"><div class="in bar"><a href="../">Gate to Silicon</a><nav class=menu aria-label="Main"><a href="../">Home</a><a href="../chapters/" aria-current=page>Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></div><header class="flat"><div class="in"><p class="where"><a href="../chapters/">Chapter 1</a>, post 5 of 10</p><h1>Somewhere to keep things</h1><p>A program is a list of numbers, and something has to keep its place.</p></div></header><div class="body"><p>Four registers aren’t much. A computer also needs somewhere to keep its program and somewhere to keep its data.</p>
+<h2>ROM: the program</h2>
+<p>The program sits in a ROM with 256 lines, each holding one 16-bit number. The computer only reads it. Written in hexadecimal, a whole program that fills the screen with red looks like this:</p>
+<pre>DF00  0100  E000  1101  A202  E400  F000</pre>
+<h2>The program counter: keeping your place</h2>
+<p>The program counter is a register that holds the number of the current line. Every tick, an adder adds one to it and feeds the answer back in, so the computer walks down the program. To jump somewhere else, a multiplexer swaps in a different number.</p>
+<figure><img src="../img/pc.webp" width="1200" height="547" alt="An adder, two multiplexers and a register joined in a loop" loading=lazy><figcaption>The program counter. The thick red loop is the line number going round and gaining one each time.</figcaption></figure>
+<h2>RAM: the data</h2>
+<p>RAM holds 256 bytes that the program can read and write. The chip in the simulator shows its contents as coloured dots, so you can watch a program think. When the maze program runs, you can see the maze appear in memory.</p>
+<figure><img src="../img/ram.webp" width="1100" height="459" alt="A 256-byte RAM chip with extra gates that spot address 255" loading=lazy><figcaption>RAM with one special address. The gates at the top spot address 255 and answer with the keys instead.</figcaption></figure>
+<h2>One address that isn’t memory</h2>
+<p>Reading address 255 doesn’t give you memory at all. It gives you the keyboard: W is 1, S is 2, A is 4 and D is 8. Real computers do this too, and it’s called memory-mapped input. The program needs no special “read the keys” instruction. It just reads a byte.</p>
+<p>Later, <em>writing</em> to that same address turned out to be spare. It became the way to choose which screen to draw on.</p>
+<details><summary>Go deeper: why memory runs half a tick late</summary><div><p>The registers save when the clock turns on. RAM and the display save when it turns <em>off</em>, by putting a NOT on their clock. That gives the address and the data half a tick to settle before anything is written.</p></div></details>
+<p>Watching my first program run was amazing. These were gates with definite outputs, and now what they did changed with the code I entered.</p><div class="next"><div><p>Before this</p><a href="../remember/">Teaching gates to remember</a></div><div><p>Next</p><a href="../instructions/">The instruction set</a></div></div></div></main><footer><div class="in"><div><strong>Gate to Silicon</strong><p>Building a computer, from logic gates to real hardware.</p></div><nav aria-label="Footer"><a href="../">Home</a><a href="../chapters/">Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></footer>
+</body></html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Going bigger, and hitting the wall | Gate to Silicon</title>
+<meta name="description" content="Every limit needed a trick, until the last one didn’t have one.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Going bigger, and hitting the wall | Gate to Silicon"><meta property="og:description" content="Every limit needed a trick, until the last one didn’t have one."><meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../img/ball.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Handjet:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<main class="post"><div class="top"><div class="in bar"><a href="../">Gate to Silicon</a><nav class=menu aria-label="Main"><a href="../">Home</a><a href="../chapters/" aria-current=page>Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></div><header class="flat"><div class="in"><p class="where"><a href="../chapters/">Chapter 1</a>, post 10 of 10</p><h1>Going bigger, and hitting the wall</h1><p>Every limit needed a trick, until the last one didn’t have one.</p></div></header><div class="body"><p>With the CPU finished, the question became how far it could go. Each limit had a way round it, for a while.</p>
+<h2>A bigger screen without a bigger CPU</h2>
+<p>A pixel’s position is 8 bits, so the CPU can only point at 256 pixels. A 64 by 64 screen has 4,096. My idea was to use a grid of small screens and send the address in two steps: first which screen, then which pixel.</p>
+<p>Choosing a screen didn’t even need a new instruction. Reading address 255 gives the keys, but <em>writing</em> to it did nothing, so now it picks the screen.</p>
+<figure><img src="../img/frame32.webp" width="1200" height="784" alt="The CPU with a 32 by 32 screen showing a coloured frame" loading=lazy><figcaption>The first 32 by 32 picture: four screens, each drawing its own corner.</figcaption></figure>
+<h2>A second program memory</h2>
+<p>The other wall was 256 lines of program. Minesweeper with proper filled squares needed more, so there are now two memories, and a call can cross from one to the other. That makes 512 lines.</p>
+<div class="pair">
+<figure><img src="../img/minesweeper.png" width="64" height="64" alt="Minesweeper partly cleared, with green, brown and yellow squares" class=px loading=lazy><figcaption>Minesweeper, using both memories.</figcaption></figure>
+<figure><img src="../img/tetris.png" width="64" height="64" alt="Tetris with a full board and the next piece" class=px loading=lazy><figcaption>Tetris, in exactly 512 lines. Both pictures come from the test copy.</figcaption></figure>
+</div>
+<h2>Three balls at sunset</h2>
+<p>The second ray tracer uses both memories to draw a chrome ball, a red one and a gold one. Some of it is a cheat: the shadows and highlights are shapes placed where a true ray tracer says they should be. It takes about 249,000 instructions.</p>
+<div class="demo sim player"><canvas class="px" width="64" height="64" role="img" aria-label="A chrome, a red and a gold ball on a chequered floor at sunset, drawn row by row"></canvas><div class="ctl"><button type="button"></button><output></output></div></div>
+<p>This is a recording from the test copy, showing every refresh of the screen in order. At the speed of the real build it takes about 42 minutes.</p>
+<h2>The wall</h2>
+<p>Digital Logic Sim is a wonderful way to learn. You see every wire, and you can catch a fault by watching it happen. But it was made for learning, and this project has reached the edge of it.</p>
+<ul class="wall"><li><b>Speed.</b> The simulator works out every gate, so my CPU runs about 100 instructions a second.</li>
+<li><b>Pixels.</b> Each one costs at least one instruction. Filling the big screen takes at least 41 seconds.</li>
+<li><b>Wires.</b> Each one is placed by hand. A big change means moving dozens, and that’s how the hooks got in.</li>
+<li><b>Testing.</b> I press Reset and look. I can’t ask it to check ten thousand cases while I sleep.</li>
+<li><b>It stays in the simulator.</b> However good the design gets, it can’t leave.</li></ul>
+<h2>What comes next</h2>
+<p>Verilog is a language for describing circuits in text. The adder that took a screen full of gates becomes one line:</p>
+<pre>assign {carry, sum} = a + b;</pre>
+<p>A change is an edit. A test can run by itself, thousands of times. And the same text can be loaded onto an FPGA, a chip full of blank logic that becomes whatever circuit you describe, with a clock that runs millions of times a second.</p>
+<p>The goal for Chapter 2 is simple to say: the same programs, giving the same pictures, on a CPU written in Verilog. I already have the self-test it needs to pass.</p>
+<p>Leaving the simulator is daunting. I’m used to a very gamified version of all this. Verilog is a professional language, and I’m not sure if I’m ready for it.</p><div class="next"><div><p>Before this</p><a href="../the-bugs/">The bugs</a></div><div><p>That’s the end of Chapter 1</p><a href="../chapters/">See what comes next</a></div></div></div></main><footer><div class="in"><div><strong>Gate to Silicon</strong><p>Building a computer, from logic gates to real hardware.</p></div><nav aria-label="Footer"><a href="../">Home</a><a href="../chapters/">Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></footer>
+<script src="../app.js"></script>
+</body></html>

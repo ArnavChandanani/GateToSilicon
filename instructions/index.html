@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The instruction set | Gate to Silicon</title>
+<meta name="description" content="An instruction is just a number, if you agree on what each part means.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="The instruction set | Gate to Silicon"><meta property="og:description" content="An instruction is just a number, if you agree on what each part means."><meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../img/ball.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Handjet:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<main class="post"><div class="top"><div class="in bar"><a href="../">Gate to Silicon</a><nav class=menu aria-label="Main"><a href="../">Home</a><a href="../chapters/" aria-current=page>Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></div><header class="flat"><div class="in"><p class="where"><a href="../chapters/">Chapter 1</a>, post 6 of 10</p><h1>The instruction set</h1><p>An instruction is just a number, if you agree on what each part means.</p></div></header><div class="body"><p>An instruction set is the agreement between the hardware and the programs. Mine has sixteen instructions, and each is one 16-bit number cut into four parts.</p>
+<table class="plain"><thead><tr><th>Bits</th><th>Part</th><th>What it says</th></tr></thead><tbody>
+<tr><td>15 to 12</td><td>Opcode</td><td>What to do</td></tr><tr><td>11 to 10</td><td>Dest</td><td>Which register to use</td></tr>
+<tr><td>9 to 8</td><td>Mode</td><td>Where the other number comes from</td></tr><tr><td>7 to 0</td><td>X</td><td>A number or an address</td></tr></tbody></table>
+<h2>Take one apart</h2>
+<p>Press any bit, or pick an example, and read what the CPU would do.</p>
+<div class="demo sim" id="dec"><fieldset><legend>Examples</legend><span id="decE"></span></fieldset>
+<div class="bits sixteen" id="decB"></div><div class="parts" aria-hidden="true"><span>Opcode</span><span>Dest</span><span>Mode</span><span>X</span></div>
+<output><b id="decH"></b> <b id="decN"></b><span id="decS"></span></output></div>
+<h2>The mode does a lot of work</h2>
+<p>The two mode bits choose where the second number comes from: a register, the instruction itself, a fixed place in RAM, or a place in RAM that a register points to. So <code>ADD</code> isn’t one instruction but four, and maths can work directly on memory. Letting maths reach straight into memory is typical of a <em>CISC</em> design, short for complex instruction set computer.</p>
+<h2>Choosing sixteen</h2>
+<p>Four opcode bits means exactly sixteen slots, so everything has to earn its place. Seven do maths and logic, and an eighth compares two numbers without saving the answer. The rest move data, jump, call functions, set a colour, draw, and stop.</p>
+<p>The set changed as I built. XOR and AND swapped places to match my wiring. The three flags were put in one order everywhere. And the drawing instruction had one unused combination of bits, which later became sound.</p>
+<p>The full list is on <a href="../cpu/">The CPU</a>.</p>
+<p>My favourites are the display commands, because they let me create something you can see. A close second is the buzzer. It was a unique solution, using spare bits in the display instruction, and so was using a spare RAM address to pick the screen.</p><div class="next"><div><p>Before this</p><a href="../memory/">Somewhere to keep things</a></div><div><p>Next</p><a href="../control/">The control unit</a></div></div></div></main><footer><div class="in"><div><strong>Gate to Silicon</strong><p>Building a computer, from logic gates to real hardware.</p></div><nav aria-label="Footer"><a href="../">Home</a><a href="../chapters/">Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></footer>
+<script src="../app.js"></script>
+</body></html>

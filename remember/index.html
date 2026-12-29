@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Teaching gates to remember | Gate to Silicon</title>
+<meta name="description" content="A wire that loops back on itself can hold a bit.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Teaching gates to remember | Gate to Silicon"><meta property="og:description" content="A wire that loops back on itself can hold a bit."><meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../img/ball.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Handjet:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<main class="post"><div class="top"><div class="in bar"><a href="../">Gate to Silicon</a><nav class=menu aria-label="Main"><a href="../">Home</a><a href="../chapters/" aria-current=page>Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></div><header class="flat"><div class="in"><p class="where"><a href="../chapters/">Chapter 1</a>, post 4 of 10</p><h1>Teaching gates to remember</h1><p>A wire that loops back on itself can hold a bit.</p></div></header><div class="body"><p>So far, take away the input and the answer disappears. A computer has to remember things. The trick is a loop: feed a gate’s output back into its own input, and it can hold itself in place.</p>
+<p>A <strong>latch</strong> does this with a few NANDs. While its clock input is on, it copies the data. When the clock turns off, it keeps whatever it had.</p>
+<h2>The problem with leaving the door open</h2>
+<p>A latch copies for the <em>whole time</em> the clock is on. If the data changes twice, so does the latch. A <strong>flip-flop</strong> only looks at the instant the clock turns on, called the <strong>rising edge</strong>. Switch the data while the clock is on and compare them.</p>
+<div class="demo sim" id="mem"><fieldset><legend>Inputs</legend><button type="button" id="memD"></button><button type="button" id="memC"></button></fieldset>
+<svg id="memV" viewBox="0 0 600 205" role="img" aria-label="Chart of the data, the clock, the latch and the flip-flop over your last few presses"></svg><output id="memS"></output></div>
+<h2>The clock</h2>
+<p>The clock is a wire that turns on and off forever. Every register in the CPU saves on the rising edge, so everything moves together, one step per tick. Between ticks, signals have time to travel through the gates and settle.</p>
+<h2>Registers</h2>
+<p>Eight flip-flops side by side hold one 8-bit number. Add a “load” input so it only saves when asked, and you have a <strong>register</strong>. My CPU has four, called R0 to R3.</p>
+<figure><img src="../img/regfile.webp" width="1400" height="1309" alt="Four 8-bit registers feeding two tall green multiplexers" loading=lazy><figcaption>The register file. Four registers, and two multiplexers, so the CPU can read any two of them at once.</figcaption></figure>
+<p>When I first heard the number, I asked whether four was enough. It was. The programs lean on memory for everything else, and four registers fit in two bits of an instruction.</p>
+<p>This chip also hid a nasty bug. The registers sometimes forgot what they were holding, and it took a tick-by-tick search to find out why. That story is in <a href="../the-bugs/">The bugs</a>.</p>
+<p>What confused me at first was the rising and falling edges of the clock. They added a level of complexity to the 1s and 0s.</p><div class="next"><div><p>Before this</p><a href="../maths/">Teaching gates to do maths</a></div><div><p>Next</p><a href="../memory/">Somewhere to keep things</a></div></div></div></main><footer><div class="in"><div><strong>Gate to Silicon</strong><p>Building a computer, from logic gates to real hardware.</p></div><nav aria-label="Footer"><a href="../">Home</a><a href="../chapters/">Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></footer>
+<script src="../app.js"></script>
+</body></html>

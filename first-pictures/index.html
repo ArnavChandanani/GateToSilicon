@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>First pictures | Gate to Silicon</title>
+<meta name="description" content="Simple instructions, repeated quickly, start to look alive.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="First pictures | Gate to Silicon"><meta property="og:description" content="Simple instructions, repeated quickly, start to look alive."><meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../img/ball.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Handjet:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<main class="post"><div class="top"><div class="in bar"><a href="../">Gate to Silicon</a><nav class=menu aria-label="Main"><a href="../">Home</a><a href="../chapters/" aria-current=page>Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></div><header class="flat"><div class="in"><p class="where"><a href="../chapters/">Chapter 1</a>, post 8 of 10</p><h1>First pictures</h1><p>Simple instructions, repeated quickly, start to look alive.</p></div></header><div class="body"><p>The first screen is 16 pixels wide and 16 tall. A program sets a colour, draws at a position from 0 to 255, and refreshes to show the result. Add 1 to move right and 16 to move up.</p>
+<p>First came a screen filled with red, then a rainbow, then a ball that bounces off the walls. Then this.</p>
+<h2>Run it yourself</h2>
+<p>These are the same programs, number for number, on a small copy of the CPU in this page.</p>
+<div class="demo sim" id="play"><fieldset id="plP"><legend>Program</legend><button type="button" data-v="maze">Maze</button><button type="button" data-v="snake">Snake</button></fieldset>
+<p id="plT"></p><canvas id="plC" class="px" width="16" height="16" role="img" aria-label="The 16 by 16 screen of the CPU"></canvas>
+<div id="plK" class="keys"><button type="button" data-k="1" class="kw" aria-label="Up">W</button><button type="button" data-k="4" class="ka" aria-label="Left">A</button><button type="button" data-k="2" class="ks" aria-label="Down">S</button><button type="button" data-k="8" class="kd" aria-label="Right">D</button></div>
+<fieldset><button type="button" id="plG">Run</button><button type="button" id="pl0">Start again</button></fieldset>
+<fieldset id="plV"><legend>Speed</legend><button type="button" data-v="1">As built</button><button type="button" data-v="5">5 times</button><button type="button" data-v="20">20 times</button></fieldset>
+<output id="plN" class="quiet"></output></div>
+<h2>The maze</h2>
+<p>The program digs a maze, one square at a time, turning at random. Each square remembers in RAM which way the digger came in. When it hits a dead end, it reads those directions to back out. At the end, the same trail leads from one corner to the other, and it draws that route as a rainbow. All of it fits in 124 lines.</p>
+<figure><img src="../img/maze-build.webp" width="1400" height="1016" alt="The real CPU halfway through the maze, with the RAM full of coloured dots" loading=lazy><figcaption>The maze on the real build. The dots in the RAM, at the top, are the same maze as directions.</figcaption></figure>
+<h2>Pong was too slow, so I tried Snake</h2>
+<p>Pong moves a ball and two paddles on every frame, so at a hundred instructions a second it crawled. Snake only changes the head and the tail. Going straight takes 20 instructions, which is about five moves a second.</p>
+<p>In Snake, the RAM <em>is</em> the board. Each square of the snake stores the direction of the next one, so the tail just follows the arrows. A longer snake takes no longer to move.</p>
+<h2>Then it learned to play music</h2>
+<p>The simulator has a buzzer, and the drawing instruction had one spare combination of bits, so that became <code>SOUND</code>. There are now programs for a scale, Ode to Joy, In the Hall of the Mountain King and the opening of Also sprach Zarathustra.</p>
+<p>Which one made me stop and stare? All of them. The first, though, was the white ball with the moving light, which is in the <a href="../gallery/">Gallery</a>.</p><div class="next"><div><p>Before this</p><a href="../control/">The control unit</a></div><div><p>Next</p><a href="../the-bugs/">The bugs</a></div></div></div></main><footer><div class="in"><div><strong>Gate to Silicon</strong><p>Building a computer, from logic gates to real hardware.</p></div><nav aria-label="Footer"><a href="../">Home</a><a href="../chapters/">Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></footer>
+<script src="../app.js"></script>
+</body></html>

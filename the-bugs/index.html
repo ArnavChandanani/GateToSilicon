@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The bugs | Gate to Silicon</title>
+<meta name="description" content="Five faults, and what each one taught me about finding the next.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="The bugs | Gate to Silicon"><meta property="og:description" content="Five faults, and what each one taught me about finding the next."><meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../img/ball.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Handjet:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<main class="post"><div class="top"><div class="in bar"><a href="../">Gate to Silicon</a><nav class=menu aria-label="Main"><a href="../">Home</a><a href="../chapters/" aria-current=page>Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></div><header class="flat"><div class="in"><p class="where"><a href="../chapters/">Chapter 1</a>, post 9 of 10</p><h1>The bugs</h1><p>Five faults, and what each one taught me about finding the next.</p></div></header><div class="body"><p>The finished CPU is a neat picture. This post is about how it got there. One never happened at all, because it was caught before it was built.</p>
+<h2>The registers that forgot</h2>
+<p>A register would hold a number perfectly, and then sometimes it would be 0. Not always. That’s the worst kind of fault, because one good test proves nothing.</p>
+<figure><img src="../img/reg-paused.webp" width="1300" height="877" alt="The inside of an 8-bit register, with the simulation paused" loading=lazy><figcaption>Inside a register, with the simulator paused so I could step through it. I named that chip “D Latch”, but it saves on the clock’s edge, so it’s really a flip-flop.</figcaption></figure>
+<p>I took it tick by tick and looked at each component in the data path. Then I looked at my register as a chip on its own and tried edge cases there.</p>
+<p>That’s where the fault was. Each register has two switches in front of its memory: one lets in new data and the other loops the old value round. Their outputs were joined on one wire. For a moment, as one switched off and the other on, that wire had no clear value, and the register could save the wrong thing.</p>
+<p>My fix was to stop them sharing a wire. Each switch now goes into its own side of an OR gate.</p>
+<p><strong>Then it came back.</strong> The games all ran, so nothing looked wrong, but a small test found flags that sometimes vanished. The flag chip had been built the same way and never got the fix.</p>
+<div class="pair">
+<figure><img src="../img/flags-before.webp" width="900" height="622" alt="Flag chip with pairs of buffers joined directly" loading=lazy><figcaption>Before: each pair of outputs meets on one wire.</figcaption></figure>
+<figure><img src="../img/flags-after.webp" width="900" height="546" alt="Flag chip with an OR gate after each pair of buffers" loading=lazy><figcaption>After: an OR for each flag.</figcaption></figure>
+</div>
+<h2>The bug that almost happened</h2>
+<p>One small chip remembers which of my two program memories is in use, and flips when told to. I wanted to keep it simple with a single latch.</p>
+<p>But a latch stays open the whole time the clock is on, and this chip’s output loops back into itself. It would have flipped 0, 1, 0, 1, over and over, and stopped on whichever one it happened to reach. A flip-flop looks once, so it flips once. The <a href="../remember/">latch demo</a> shows the difference.</p>
+<h2>The screen that stayed blank</h2>
+<p>The new 32 by 32 screen was wired up, the program was running, and there was nothing on it. The screen chip had two pins, Draw and Reset, and their wires were swapped. Every time the program tried to draw, it was wiping the screen instead.</p>
+<figure><img src="../img/blank-screen.webp" width="1400" height="961" alt="The CPU joined to a large black screen" loading=lazy><figcaption>A lot of wires, and nothing to show for it.</figcaption></figure>
+<h2>The bug you could hear</h2>
+<p>The ray tracer has one sound instruction, at the start, and all it does is turn the buzzer off. The buzzer sounded anyway while the ball was being drawn. I was watching the picture appear and admiring it, but the sounds weren’t making sense to me, so I looked into it.</p>
+<p>The sound wire was checking two bits of the instruction, 11 and 10, but not the opcode. Those bits also mean “use register 3”, so any instruction that touched register 3 could set it off. Try it:</p>
+<div class="demo sim"><fieldset id="wireI"><legend>Send an instruction</legend></fieldset><fieldset id="wireF"><legend>Wiring</legend><button type="button" data-i="0">Before the fix</button><button type="button" data-i="1">After the fix</button></fieldset>
+<svg viewBox="0 0 620 250" role="img" aria-label="Bits 11 and 10, and after the fix the opcode, feed an AND gate that drives the buzzer" id="wire"></svg><output id="wireS"></output></div>
+<p>The full self-test had already passed with this bug inside, because it never checked that the buzzer stayed <em>quiet</em>.</p>
+<h2>Squares that came out as hooks</h2>
+<p>Adding a second program memory meant moving a lot of wires. Minesweeper should have drawn a board of filled squares. It drew this.</p>
+<figure><img src="../img/broken-screen.webp" width="900" height="868" alt="Rows of green hooks and two brown shapes on black" loading=lazy><figcaption>Each hook should be a filled square.</figcaption></figure>
+<p>An instruction has a top half and a bottom half, and in the move, three connections had been given the wrong one. A small test showed the first two. The third chose which register to read, so the program kept drawing with the wrong numbers.</p>
+<p>The test for the new memory had passed just before this. It proved that the two memories swapped. It never read a register, so it couldn’t see the third fault.</p>
+<h2>What they have in common</h2>
+<p>Passing a test only means that what you tested works. The flags, the buzzer and the hooks all got past something that looked fine.</p>
+<p>I’ve learnt to look for edge cases in everything. At about 100 clock pulses a second, with only 15 simulation steps for each change of the clock, edge cases happen all the time.</p><div class="next"><div><p>Before this</p><a href="../first-pictures/">First pictures</a></div><div><p>Next</p><a href="../the-wall/">Going bigger, and hitting the wall</a></div></div></div></main><footer><div class="in"><div><strong>Gate to Silicon</strong><p>Building a computer, from logic gates to real hardware.</p></div><nav aria-label="Footer"><a href="../">Home</a><a href="../chapters/">Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></footer>
+<script src="../app.js"></script>
+</body></html>

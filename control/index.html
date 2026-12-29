@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>The control unit | Gate to Silicon</title>
+<meta name="description" content="One chip reads the instruction and tells every other chip what to do.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="The control unit | Gate to Silicon"><meta property="og:description" content="One chip reads the instruction and tells every other chip what to do."><meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../img/ball.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Handjet:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<main class="post"><div class="top"><div class="in bar"><a href="../">Gate to Silicon</a><nav class=menu aria-label="Main"><a href="../">Home</a><a href="../chapters/" aria-current=page>Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></div><header class="flat"><div class="in"><p class="where"><a href="../chapters/">Chapter 1</a>, post 7 of 10</p><h1>The control unit</h1><p>One chip reads the instruction and tells every other chip what to do.</p></div></header><div class="body"><p>By now there’s an ALU, registers, memory, a program counter and a screen. Left alone, none of them know when to act. The control unit reads the opcode and switches on the right wires.</p>
+<h2>From a number to a wire</h2>
+<p>First, a decoder turns the 4-bit opcode into sixteen separate wires, with exactly one on. Then every control signal asks a simple question: is my instruction one of those? For “save to a register”, that’s an OR of every instruction that changes a register.</p>
+<figure><img src="../img/decode.webp" width="1200" height="623" alt="A 4-bit opcode decoded to sixteen wires, some of which feed a large OR chip" loading=lazy><figcaption>One signal inside the control unit. The opcode becomes sixteen wires, and the tall OR collects the ones that matter.</figcaption></figure>
+<h2>Follow a program</h2>
+<p>This is the red screen program from earlier, running on a small copy of the CPU. It’s partway through. Press Next to do one instruction.</p>
+<div class="demo sim" id="trace"><div class="two"><ol id="trP" start="0"></ol><canvas id="trC" class="px" width="16" height="16" role="img" aria-label="The 16 by 16 screen filling with red from the bottom left"></canvas></div>
+<output id="trS"></output><pre id="trR"></pre>
+<fieldset><button type="button" id="tr1">Next instruction</button><button type="button" id="tr9">Once round the loop</button><button type="button" id="trE">Run to the end</button><button type="button" id="tr0">Start again</button></fieldset></div>
+<h2>Decisions</h2>
+<p>Line 4 is where it gets clever. <code>A202</code> means “go back to line 2, unless the last answer was zero”. R0 counts from 0 to 255, and one more makes it 0 again, because eight bits can’t hold 256. That turns the Z flag on, the jump doesn’t happen, and the loop ends.</p>
+<p>Everything a computer decides comes down to that: do some maths, look at a flag, jump or don’t.</p>
+<h2>Coming back from a jump</h2>
+<p>Sometimes a program wants to jump away, do a job, and return. <code>CALL</code> writes the return address into RAM first, starting at address 254 and working down. <code>RET</code> reads it back. That pile of addresses is the <strong>stack</strong>, and it means one function can call another.</p>
+<h2>One tick of an ADD</h2>
+<p>What happens in one clock pulse of an <code>ADD</code> is really quite interesting. The control unit deciphers the top 8 bits of the instruction to find out where the numbers come from and where the answer goes. It controls the register file, the RAM and the multiplexer on the ALU’s B input, so that the right values reach the ALU. It also controls the multiplexer in front of the register file, so that the ALU’s answer gets back there.</p><div class="next"><div><p>Before this</p><a href="../instructions/">The instruction set</a></div><div><p>Next</p><a href="../first-pictures/">First pictures</a></div></div></div></main><footer><div class="in"><div><strong>Gate to Silicon</strong><p>Building a computer, from logic gates to real hardware.</p></div><nav aria-label="Footer"><a href="../">Home</a><a href="../chapters/">Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></footer>
+<script src="../app.js"></script>
+</body></html>

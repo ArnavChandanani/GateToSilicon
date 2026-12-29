@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Teaching gates to do maths | Gate to Silicon</title>
+<meta name="description" content="Adding is just logic, and subtracting is adding in disguise.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Teaching gates to do maths | Gate to Silicon"><meta property="og:description" content="Adding is just logic, and subtracting is adding in disguise."><meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../img/ball.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Handjet:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<main class="post"><div class="top"><div class="in bar"><a href="../">Gate to Silicon</a><nav class=menu aria-label="Main"><a href="../">Home</a><a href="../chapters/" aria-current=page>Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></div><header class="flat"><div class="in"><p class="where"><a href="../chapters/">Chapter 1</a>, post 3 of 10</p><h1>Teaching gates to do maths</h1><p>Adding is just logic, and subtracting is adding in disguise.</p></div></header><div class="body"><p>Add two single bits and there are only four cases. 0 + 0 is 0, 0 + 1 and 1 + 0 are 1, and 1 + 1 is 2, which in binary is 10: write 0, carry 1. The digit you write is XOR. The carry is AND. That pair of gates is a <strong>half adder</strong>.</p>
+<p>A <strong>full adder</strong> also takes a carry coming in, so you can put eight in a row and pass the carry along, just as you would on paper.</p>
+<h2>Try it</h2>
+<p>Press the bits to change A and B.</p>
+<div class="demo sim" id="adder"><fieldset id="addOp"><legend>Operation</legend><button type="button" data-v="0">Add</button><button type="button" data-v="1">Subtract</button></fieldset>
+<div class="row"><span>A</span><div class="bits" id="addA"></div><b id="addAn"></b></div>
+<div class="row"><span>B</span><div class="bits" id="addB"></div><b id="addBn"></b></div>
+<div class="row res"><span>Result</span><div class="bits" id="addR"></div><b id="addRn"></b></div>
+<div class="flags" id="addF" aria-live="polite"></div></div>
+<h2>Subtracting for free</h2>
+<p>To take B away from A, flip every bit of B, add it, and add one more. An XOR gate can flip a bit on command, so one row of XORs in front of the adder turns it into a subtractor.</p>
+<figure><img src="../img/addsub.webp" width="1200" height="778" alt="A column of eight XOR gates feeding an 8-bit adder" loading=lazy><figcaption>My adder and subtractor. The blue wire is “subtract”: it flips B through the XORs.</figcaption></figure>
+<h2>The ALU</h2>
+<p>The ALU, or arithmetic logic unit, does every operation at once, all the time. Then a chip called a multiplexer picks the one answer you asked for. Mine passes a number through, adds, subtracts, XORs, ORs, ANDs, shifts right and compares.</p>
+<figure><img src="../img/alu.webp" width="1400" height="744" alt="The ALU in the simulator, with a tall green multiplexer on the right" loading=lazy><figcaption>The ALU. Every operation runs side by side, and the green multiplexer chooses.</figcaption></figure>
+<p>It also reports three <strong>flags</strong>: Z if the answer is zero, N if its top bit is on, and C for a carry or a borrow. They look minor here, but they are how the computer makes every decision later.</p>
+<h2>When the circuit was right and the plan was wrong</h2>
+<p>I had wired XOR and AND into each other’s places. The usual fix is to move the wires. But the numbers in an instruction set are only labels, so I swapped the two labels instead, and the wiring became correct.</p>
+<p>The same thing happened with the carry flag. After subtracting, my chip gave the opposite of what the plan said. It turned out that mine was a perfectly good <em>borrow</em> flag, so the plan changed to match it.</p>
+<details><summary>Go deeper: where is shift left?</summary><div><p>There isn’t one. Shifting left doubles a number, and adding a number to itself doubles it too, so <code>ADD R0, R0</code> already does the job.</p></div></details>
+<p>When the ALU passed every test, I was ecstatic. It was my first look at what such simple gates can do when they’re combined.</p><div class="next"><div><p>Before this</p><a href="../gates/">Creating the basic gates</a></div><div><p>Next</p><a href="../remember/">Teaching gates to remember</a></div></div></div></main><footer><div class="in"><div><strong>Gate to Silicon</strong><p>Building a computer, from logic gates to real hardware.</p></div><nav aria-label="Footer"><a href="../">Home</a><a href="../chapters/">Chapters</a><a href="../gallery/">Gallery</a><a href="../cpu/">The CPU</a><a href="../about/">About</a></nav></div></footer>
+<script src="../app.js"></script>
+</body></html>

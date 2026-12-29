@@ -188,3 +188,10 @@ canvas{border:8px solid #1d1d1f;background:#000}
 /* the pixel letters touch at normal spacing ("ea" ran together), so give them air */
 h1,h2,h3,.bar>a,summary,.next a,.wall b,.shots span,footer strong{letter-spacing:.04em}
 .list img[src*="regfile"],.photos img[src*="regfile"],.cards img[src*="regfile"]{object-position:50% 0}
+
+/* the Analytics question */
+.ask{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;padding:16px max(4vw,16px);background:#1f2c5c;color:#fff;border-top:6px solid #6699cc}
+.ask p{margin:0;max-width:52ch;font-size:16px;line-height:1.45}.ask div{display:flex;gap:12px}
+.ask button,.quietbtn{font:700 16px/1.2 var(--text);min-height:46px;padding:0 20px;border:2px solid currentColor;background:transparent;color:inherit;cursor:pointer}
+.ask button:hover{background:#fff;color:#1f2c5c}.ask :focus-visible{outline-color:#fff}
+@media print{.ask{display:none}}

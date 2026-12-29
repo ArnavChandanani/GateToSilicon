@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Creating the basic gates | Gate to Silicon</title>
+<meta name="description" content="One gate is enough to make all the others. Press the inputs and see.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Creating the basic gates | Gate to Silicon"><meta property="og:description" content="One gate is enough to make all the others. Press the inputs and see."><meta property="og:type" content="article">
+<link rel="icon" type="image/png" href="../img/ball.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Handjet:wght@700&display=swap">
+<link rel="stylesheet" href="../style.css">
+</head><body>
+<main class="post"><div class="top"><div class="in bar"><a href="../">Gate to Silicon</a><nav class=menu aria-label="Main"><a href="../">Home</a><a href="../about/">About</a></nav></div></div><header class="flat"><div class="in"><p class="where">Chapter 1, post 2</p><h1>Creating the basic gates</h1><p>One gate is enough to make all the others. Press the inputs and see.</p></div></header><div class="body"><p>Everything in this computer is made of wires that are either on or off. We call on 1 and off 0. A gate looks at its input wires and decides whether its output is on.</p>
+<p>The simulator starts you with a single useful gate, <strong>NAND</strong>. Its output is on unless both inputs are on. That sounds too simple to be useful, but you can build every other gate out of it.</p>
+<h2>Try them</h2>
+<p>Press the buttons to switch the inputs. The bright wires are on, and the drawing shows the NANDs inside each gate.</p>
+<div class="gates sim wideblock" id="gateset"></div>
+<h2>How the others come out of NAND</h2>
+<p><strong>NOT</strong> is a NAND with both inputs joined together. If the input is on, both are on, so the output goes off.</p>
+<p><strong>AND</strong> is a NAND followed by a NOT, which undoes the “not” part.</p>
+<p><strong>OR</strong> flips both inputs first, then NANDs them. The only way to get a 0 out is for both of the original inputs to be 0.</p>
+<p><strong>XOR</strong> takes four NANDs. It answers “are these two different?”, and that question turns out to be the heart of adding.</p>
+<details><summary>Go deeper: why one gate is enough</summary><div><p>Any table of inputs and outputs can be written with NOT, AND and OR: describe each row that should give 1 with an AND, then OR the rows together. NAND can make all three, so NAND can make any table. That is why it’s called a universal gate. NOR is the only other two-input gate with the same power.</p></div></details>
+<p>Once a gate works, you save it as a chip and use it like a single part. That’s the trick behind the whole project: the finished CPU is chips inside chips inside chips, with NANDs at the bottom.</p>
+<div class="next"><div><p>Before this</p><a href="../why-build/">Why build a computer?</a></div><div><p>Coming next</p><strong>Teaching gates to do maths</strong></div></div></div></main><footer><div class="in"><div><strong>Gate to Silicon</strong><p>Building a computer, from logic gates to real hardware.</p></div><nav aria-label="Footer"><a href="../">Home</a><a href="../about/">About</a></nav></div></footer>
+<script src="../app.js"></script>
+</body></html>
